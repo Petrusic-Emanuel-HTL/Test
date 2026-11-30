@@ -2,10 +2,15 @@
 #include <stdint.h>
 #include <stdio.h>
 
-struct Date;
-
-void print_date(const char *prefix, struct Date date);
-
+typedef struct Date Date;
+void print_date(const char* prefix, struct Date date){
+    printf("%s: %s, %02d.%02d.%d\n",
+           prefix,
+           weekday_names[date.day_of_week],
+           date.day_of_Month,
+           date.month,
+           date.year);
+}
 enum weekday
 {
     MON,
@@ -15,6 +20,21 @@ enum weekday
     FRI,
     SAT,
     SUN
+};
+enum month
+{
+    JAN = 1,
+    FEB,
+    MAR,
+    APR,
+    MAY,
+    JUN,
+    JUL,
+    AUG,
+    SEP,
+    OCT,
+    NOV,
+    DEC
 };
 
 char *weekday_names[] = {
@@ -27,7 +47,18 @@ struct Date
     uint8_t month;
     uint16_t year;
 };
+const size_t data_pool_len=16;
+struct Date date_pool[data_pool_len]= {0};
+size_t next_date=0;
+Date* crate_date(weekday week_day,uint8_t day,month month,uint16_t year){
+if(next_date < data_pool_len){
+    date_pool[next_date].day_of_week=week_day;
+    date_pool[next_date].day_of_Month=day;
+    date_pool[next_date].month=month;
+    date_pool[next_date].year=year;
+}
 
+}
 void print_date(const char *prefix, struct Date date)
 {
     printf("%s: %s, %02d.%02d.%d\n",
@@ -40,9 +71,10 @@ void print_date(const char *prefix, struct Date date)
 
 int main(int argc, char *argv[])
 {
-    struct Date start_of_week = {MON, 16, 11, 2026};
+    struct Date* today = crate_date(MON, 16, NOV, 2026);
+    struct Date* start_of_week = {MON, 16, NOV, 2026};
 
-    struct Date thisWeek[7] = {0};
+    struct Date* thisWeek[7] = {0};
     for (int i = 0; i < 7; i++)
     {
 
